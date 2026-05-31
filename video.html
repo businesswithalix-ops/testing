@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFGTopup – Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; }
+
+    .fake-site {
+      padding: 40px 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      color: #555;
+    }
+    .fake-site h1 { font-size: 28px; color: #111; margin-bottom: 10px; }
+    .fake-site p  { font-size: 15px; color: #777; }
+
+    #ann-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn .3s ease;
+    }
+    @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+
+    .ann-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      animation: slideUp .35s cubic-bezier(.22,.68,0,1.2);
+    }
+    @keyframes slideUp { from { transform: translateY(40px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+
+    .video-wrap {
+      position: relative;
+      background: #000;
+      aspect-ratio: 16/9;
+      max-height: 260px;
+    }
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+      z-index: 10;
+    }
+    .close-btn:hover { background: rgba(0,0,0,0.8); }
+
+    .ann-content { padding: 1rem 1.25rem 1.25rem; }
+
+    .sender {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .logo-wrap {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #e0edff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    /* Fallback if logo not found */
+    .logo-wrap span {
+      font-weight: 600; font-size: 13px; color: #1a5fd4;
+    }
+    .sender-name  { font-weight: 600; font-size: 14px; color: #111; }
+    .sender-title { font-size: 12px; color: #888; margin-top: 2px; }
+
+    .ann-text {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .btn-row { display: flex; gap: 10px; }
+    .btn-primary {
+      flex: 1;
+      padding: 11px;
+      background: #1a5fd4;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: #1550b8; }
+    .btn-skip {
+      padding: 11px 18px;
+      background: transparent;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #888;
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+    .btn-skip:hover { border-color: #bbb; color: #555; }
+
+    .once-note {
+      text-align: center;
+      font-size: 11px;
+      color: #bbb;
+      margin-top: 8px;
+    }
+
+    .demo-bar {
+      position: fixed;
+      bottom: 16px; left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 99999;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .demo-bar button {
+      background: #fff;
+      color: #111;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fake-site">
+    <h1>Send Mobile Credit Instantly</h1>
+    <p>Top-up phones from anywhere to Afghanistan, Pakistan, Morocco & Algeria.</p>
+  </div>
+
+  <div id="ann-overlay">
+    <div class="ann-box">
+
+      <div class="video-wrap">
+        <!--
+          Put your video (mp_.mp4) in the same folder as this HTML file.
+          When deploying, upload to Cloudinary and replace src with the URL.
+        -->
+        <iframe
+          width="100%"
+          height="100%"
+          style="border:none; display:block;"
+          src="https://www.youtube.com/embed/sSsTR8qqDl4?autoplay=1&mute=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>
+        <button class="close-btn" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+
+      <div class="ann-content">
+        <div class="sender">
+          <div class="logo-wrap">
+            <!--
+              Replace logoweb.png with your actual logo filename.
+              If the logo is not found, the "AK" fallback shows instead.
+            -->
+            <img src="logoweb.png" alt="AFGTopup" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span style="display:none;">AK</span>
+          </div>
+          <div>
+            <div class="sender-name">Ahmad Karimi — Founder & CEO</div>
+            <div class="sender-title">A quick message from our founder</div>
+          </div>
+        </div>
+
+        <p class="ann-text">
+          Welcome to AFGTopup. Thank you for choosing us. Please watch this short message about new features, promotions and updates.
+        </p>
+
+        <div class="btn-row">
+          <button class="btn-primary" onclick="closeModal()">Continue to site →</button>
+          <button class="btn-skip"    onclick="closeModal()">Skip</button>
+        </div>
+
+        <p class="once-note">This message will only appear once per visitor</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-bar">
+    🎬 Demo mode
+    <button onclick="reopenModal()">Show modal again</button>
+  </div>
+
+  <script>
+    function closeModal() {
+      const overlay = document.getElementById('ann-overlay');
+      overlay.style.opacity = '0';
+      overlay.style.transition = 'opacity .25s';
+      setTimeout(() => overlay.style.display = 'none', 250);
+      // Uncomment on real site so it only shows once:
+      // localStorage.setItem('afg_ann_v1', '1');
+    }
+
+    function reopenModal() {
+      const overlay = document.getElementById('ann-overlay');
+      overlay.style.display = 'flex';
+      overlay.style.opacity = '1';
+    }
+
+    // Uncomment on real site:
+    // if (localStorage.getItem('afg_ann_v1')) {
+    //   document.getElementById('ann-overlay').style.display = 'none';
+    // }
+  </script>
+
+</body>
+</html>
